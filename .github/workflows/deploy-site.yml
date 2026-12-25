@@ -28,7 +28,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check configuration
         env:
@@ -42,7 +42,7 @@ jobs:
           [ -n "$DIST" ]   || { echo "::error::variable CLOUDFRONT_DISTRIBUTION_ID is not set"; missing=1; }
           exit $missing
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           role-session-name: gh-${{ github.run_id }}
