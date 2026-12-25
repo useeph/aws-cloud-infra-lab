@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS Cloud Infra Lab</title>
+  <meta name="description" content="A static site served from a private S3 bucket through CloudFront, built with Terraform.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Terraform &middot; AWS</p>
+    <h1>AWS Cloud Infrastructure Lab</h1>
+    <p class="lead">This page is served from a <strong>private</strong> S3 bucket through CloudFront using Origin Access Control. Nobody can read the bucket directly.</p>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Delivery</h2>
+      <ul>
+        <li>S3 bucket with Block Public Access, SSE-S3 and versioning</li>
+        <li>CloudFront + OAC, HTTPS only, HTTP/2 and HTTP/3</li>
+        <li>Security headers: HSTS, CSP, X-Frame-Options, nosniff</li>
+        <li>Optional custom domain with ACM + Route 53 validation</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Security</h2>
+      <ul>
+        <li>Least-privilege deployer role (sync + invalidate only)</li>
+        <li>Optional GitHub Actions OIDC role, no long-lived keys</li>
+        <li>Account password policy</li>
+        <li>Multi-region CloudTrail to an encrypted bucket</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Cost guardrails</h2>
+      <ul>
+        <li>AWS Budgets: $5/month, email at 80% and 100%</li>
+        <li>CloudWatch billing alarm on EstimatedCharges</li>
+        <li>CloudFront 4xx / 5xx error-rate alarms</li>
+        <li>Alerts fan out through one SNS topic</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Deployed with <code>scripts/deploy_site.sh</code>. Try a <a href="/does-not-exist">missing page</a> to see the custom 404.</p>
+  </footer>
+</body>
+</html>

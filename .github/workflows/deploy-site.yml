@@ -1,0 +1,56 @@
+name: deploy-site
+
+# Manual deploy of ./site via GitHub OIDC (no long-lived AWS keys).
+# Prerequisites (see README "Optional: CI deploys with GitHub OIDC"):
+#   - terraform apply with enable_github_oidc = true and github_repository set
+#   - repository secret  AWS_DEPLOY_ROLE_ARN        = output github_deployer_role_arn
+#   - repository variable SITE_BUCKET                = output site_bucket_name
+#   - repository variable CLOUDFRONT_DISTRIBUTION_ID = output cloudfront_distribution_id
+#   - (optional) repository variable AWS_REGION, defaults to us-east-1
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what would change"
+        type: boolean
+        default: false
+
+permissions:
+  id-token: write # required to request the OIDC token
+  contents: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check configuration
+        env:
+          ROLE: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          BUCKET: ${{ vars.SITE_BUCKET }}
+          DIST: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          missing=0
+          [ -n "$ROLE" ]   || { echo "::error::secret AWS_DEPLOY_ROLE_ARN is not set"; missing=1; }
+          [ -n "$BUCKET" ] || { echo "::error::variable SITE_BUCKET is not set"; missing=1; }
+          [ -n "$DIST" ]   || { echo "::error::variable CLOUDFRONT_DISTRIBUTION_ID is not set"; missing=1; }
+          exit $missing
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: gh-${{ github.run_id }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+
+      - name: Sync site and invalidate CloudFront
+        env:
+          SITE_BUCKET: ${{ vars.SITE_BUCKET }}
+          CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: bash scripts/deploy_site.sh

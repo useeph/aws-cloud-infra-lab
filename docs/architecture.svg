@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.5; rx: 8; }
+      .edge { fill: #fff7ed; stroke: #f59e0b; }
+      .store { fill: #ecfdf5; stroke: #10b981; }
+      .sec { fill: #eff6ff; stroke: #3b82f6; }
+      .mon { fill: #fdf2f8; stroke: #db2777; }
+      .group { fill: none; stroke: #94a3b8; stroke-dasharray: 6 4; stroke-width: 1.2; }
+      .title { font-weight: 600; font-size: 14px; fill: #0f172a; }
+      .sub { fill: #475569; font-size: 11.5px; }
+      .label { fill: #64748b; font-size: 11px; }
+      .line { stroke: #475569; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect width="960" height="560" fill="#f8fafc"/>
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#0f172a">aws-cloud-infra-lab: architecture</text>
+
+  <!-- groups -->
+  <rect class="group" x="200" y="60" width="520" height="210" rx="10"/>
+  <text x="212" y="80" class="label">modules/static_site</text>
+  <rect class="group" x="20" y="300" width="440" height="240" rx="10"/>
+  <text x="32" y="320" class="label">modules/security_baseline</text>
+  <rect class="group" x="480" y="300" width="460" height="240" rx="10"/>
+  <text x="492" y="320" class="label">modules/monitoring (us-east-1)</text>
+
+  <!-- user -->
+  <rect class="box" x="24" y="130" width="140" height="56"/>
+  <text x="94" y="155" text-anchor="middle" class="title">Visitor</text>
+  <text x="94" y="173" text-anchor="middle" class="sub">browser, HTTPS</text>
+
+  <!-- route53 / acm -->
+  <rect class="box edge" x="220" y="96" width="150" height="56"/>
+  <text x="295" y="120" text-anchor="middle" class="title">Route 53 + ACM</text>
+  <text x="295" y="138" text-anchor="middle" class="sub">optional, us-east-1 cert</text>
+
+  <!-- cloudfront -->
+  <rect class="box edge" x="220" y="180" width="200" height="70"/>
+  <text x="320" y="205" text-anchor="middle" class="title">CloudFront</text>
+  <text x="320" y="222" text-anchor="middle" class="sub">OAC (SigV4), HTTPS only</text>
+  <text x="320" y="238" text-anchor="middle" class="sub">security headers policy, 404 page</text>
+
+  <!-- s3 site -->
+  <rect class="box store" x="500" y="180" width="200" height="70"/>
+  <text x="600" y="205" text-anchor="middle" class="title">S3 site bucket</text>
+  <text x="600" y="222" text-anchor="middle" class="sub">private, SSE-S3, versioned</text>
+  <text x="600" y="238" text-anchor="middle" class="sub">policy: only this distribution</text>
+
+  <!-- deployer -->
+  <rect class="box" x="760" y="100" width="180" height="70"/>
+  <text x="850" y="125" text-anchor="middle" class="title">Deployer</text>
+  <text x="850" y="142" text-anchor="middle" class="sub">deploy_site.sh or GitHub</text>
+  <text x="850" y="158" text-anchor="middle" class="sub">Actions (OIDC)</text>
+
+  <!-- security baseline boxes -->
+  <rect class="box sec" x="40" y="335" width="190" height="80"/>
+  <text x="135" y="360" text-anchor="middle" class="title">IAM</text>
+  <text x="135" y="378" text-anchor="middle" class="sub">deployer role (MFA)</text>
+  <text x="135" y="394" text-anchor="middle" class="sub">GitHub OIDC role (optional)</text>
+  <text x="135" y="410" text-anchor="middle" class="sub">account password policy</text>
+
+  <rect class="box sec" x="250" y="335" width="190" height="80"/>
+  <text x="345" y="360" text-anchor="middle" class="title">CloudTrail</text>
+  <text x="345" y="378" text-anchor="middle" class="sub">multi-region trail</text>
+  <text x="345" y="394" text-anchor="middle" class="sub">log file validation</text>
+
+  <rect class="box store" x="250" y="440" width="190" height="80"/>
+  <text x="345" y="465" text-anchor="middle" class="title">S3 trail bucket</text>
+  <text x="345" y="483" text-anchor="middle" class="sub">private, SSE-S3, versioned</text>
+  <text x="345" y="499" text-anchor="middle" class="sub">Glacier 90d, expire 365d</text>
+
+  <!-- monitoring boxes -->
+  <rect class="box mon" x="500" y="335" width="200" height="80"/>
+  <text x="600" y="360" text-anchor="middle" class="title">CloudWatch alarms</text>
+  <text x="600" y="378" text-anchor="middle" class="sub">EstimatedCharges &gt; $5</text>
+  <text x="600" y="394" text-anchor="middle" class="sub">4xxErrorRate / 5xxErrorRate</text>
+
+  <rect class="box mon" x="500" y="440" width="200" height="80"/>
+  <text x="600" y="465" text-anchor="middle" class="title">AWS Budgets</text>
+  <text x="600" y="483" text-anchor="middle" class="sub">$5 / month</text>
+  <text x="600" y="499" text-anchor="middle" class="sub">80% / 100% actual, 100% fcst</text>
+
+  <rect class="box mon" x="730" y="385" width="190" height="70"/>
+  <text x="825" y="412" text-anchor="middle" class="title">SNS topic</text>
+  <text x="825" y="430" text-anchor="middle" class="sub">email subscription</text>
+
+  <!-- edges -->
+  <path class="line" d="M164,158 L218,210"/>
+  <path class="line dash" d="M164,150 L218,124"/>
+  <text x="168" y="118" class="label">DNS</text>
+  <path class="line" d="M420,215 L498,215"/>
+  <text x="436" y="207" class="label">OAC GetObject</text>
+  <path class="line" d="M850,170 L700,200"/>
+  <text x="770" y="200" class="label">s3 sync</text>
+  <path class="line" d="M800,170 L420,190"/>
+  <text x="560" y="168" class="label">CreateInvalidation</text>
+  <path class="line dash" d="M135,335 L780,170"/>
+  <text x="212" y="300" class="label">assume role</text>
+  <path class="line" d="M345,415 L345,438"/>
+  <path class="line dash" d="M320,250 L560,333"/>
+  <text x="430" y="285" class="label">metrics</text>
+  <path class="line" d="M700,375 L728,410"/>
+  <path class="line" d="M700,480 L728,440"/>
+</svg>
