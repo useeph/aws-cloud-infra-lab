@@ -1,0 +1,33 @@
+# Terraform
+**/.terraform/*
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Variable files may hold emails / account specifics. Only *.example is committed.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Remote backend config is per-user
+envs/*/backend.tf
+
+# Local tooling
+.tflint.d/
+.checkov/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env

@@ -1,0 +1,24 @@
+# Copy to terraform.tfvars (git-ignored) and edit.
+
+project_name = "cloudlab"
+environment  = "dev"
+aws_region   = "us-east-1"
+
+# Where alarm + budget emails go. You must confirm the SNS subscription email.
+alert_email = "you@example.com"
+
+monthly_budget_usd          = 5
+billing_alarm_threshold_usd = 5
+
+# Set to false if you have NOT yet ticked "Receive CloudWatch billing alerts"
+# in Billing > Billing preferences (the alarm would sit in INSUFFICIENT_DATA).
+enable_billing_alarm = true
+
+# Optional custom domain (needs a Route53 public hosted zone you already own).
+# domain_name      = "www.example.com"
+# hosted_zone_name = "example.com"
+
+# Optional GitHub Actions OIDC deploy role.
+# enable_github_oidc          = true
+# create_github_oidc_provider = true   # false if the provider already exists
+# github_repository           = "your-github-user/aws-cloud-infra-lab"
